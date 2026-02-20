@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proágo — Brand Activations & Event Experiences for Private Clubs</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Libre+Franklin:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --soft-black: #2a2a2a;
+    --white: #ffffff;
+    --off-white: #fafaf8;
+    --pearl: #f4f3ef;
+    --warm-gray: #e8e6e1;
+    --mid-gray: #b0ada6;
+    --text-gray: #6b6862;
+    --gold: #b8943e;
+    --gold-light: #d4b86a;
+    --gold-muted: rgba(184, 148, 62, 0.08);
+    --gold-hover: #c9a44e;
+    --forest: #2c3a2e;
+    --deep: #0e100f;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Libre Franklin', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--ink); background: var(--white); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+  /* ═══ NAV ═══ */
+  nav { position: fixed; top: 0; width: 100%; z-index: 100; padding: 1.4rem 3.5rem; display: flex; justify-content: space-between; align-items: center; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  nav.scrolled { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); padding: 0.9rem 3.5rem; border-bottom: 1px solid rgba(0,0,0,0.04); }
+  nav.scrolled .nav-logo { color: var(--ink); }
+  nav.scrolled .nav-links a { color: var(--text-gray); }
+  nav.scrolled .nav-links a:hover { color: var(--gold); }
+  nav.scrolled .nav-cta { border-color: var(--gold); color: var(--gold); }
+  nav.scrolled .nav-cta:hover { background: var(--gold); color: #fff; }
+  .nav-logo { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; color: #fff; letter-spacing: 0.02em; text-decoration: none; transition: color 0.5s; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.2rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a.active { color: var(--gold); }
+  .nav-cta { border: 1px solid rgba(255,255,255,0.35) !important; color: rgba(255,255,255,0.85) !important; padding: 0.55rem 1.4rem !important; transition: all 0.35s !important; cursor: pointer; }
+  .nav-cta:hover { border-color: var(--gold) !important; color: var(--gold) !important; }
+
+  /* ═══ HERO ═══ */
+  .hero { position: relative; height: 100vh; min-height: 700px; display: flex; align-items: center; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,16,15,0.5) 0%, rgba(14,16,15,0.25) 40%, rgba(14,16,15,0.6) 100%), linear-gradient(150deg, #1a2e1c 0%, #0d1f10 35%, #0a0d0a 70%, #0e100f 100%); }
+  .hero-grain { position: absolute; inset: 0; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); pointer-events: none; }
+  .hero-content { position: relative; z-index: 2; max-width: 820px; padding: 0 4rem; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 0.8rem; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 2.2rem; opacity: 0; animation: fadeUp 0.8s ease 0.3s forwards; }
+  .hero-tag::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+  .hero h1 { font-family: var(--serif); font-size: clamp(3.2rem, 6.5vw, 5.5rem); font-weight: 300; line-height: 1.04; color: #fff; margin-bottom: 1.8rem; opacity: 0; animation: fadeUp 0.9s ease 0.5s forwards; }
+  .hero h1 em { font-style: italic; color: var(--gold-light); font-weight: 400; }
+  .hero-sub { font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.8; max-width: 480px; margin-bottom: 2.8rem; opacity: 0; animation: fadeUp 0.8s ease 0.7s forwards; }
+  .hero-actions { display: flex; align-items: center; gap: 2rem; opacity: 0; animation: fadeUp 0.8s ease 0.9s forwards; }
+  .btn-gold { display: inline-flex; align-items: center; gap: 0.6rem; padding: 1rem 2.6rem; background: var(--gold); color: var(--deep); font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: all 0.4s; }
+  .btn-gold:hover { background: var(--gold-hover); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(184,148,62,0.25); }
+  .hero-text-link { font-size: 0.75rem; color: rgba(255,255,255,0.4); text-decoration: none; letter-spacing: 0.08em; transition: color 0.3s; }
+  .hero-text-link:hover { color: var(--gold-light); }
+  .hero-scroll-line { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 1px; height: 80px; background: linear-gradient(to bottom, var(--gold), transparent); opacity: 0.3; animation: scrollPulse 2.5s ease-in-out infinite; }
+
+  /* ═══ SECTIONS ═══ */
+  section { padding: 7rem 4rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag { display: inline-flex; align-items: center; gap: 0.7rem; font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  h2 { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 300; line-height: 1.12; color: var(--ink); margin-bottom: 1.2rem; }
+  h2 em { font-style: italic; color: var(--gold); font-weight: 400; }
+  .section-desc { font-size: 1rem; color: var(--text-gray); line-height: 1.8; font-weight: 300; max-width: 540px; }
+
+  /* ═══ PHILOSOPHY ═══ */
+  .philosophy { background: var(--white); }
+  .philosophy-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 2.5rem; }
+  .philosophy-statement { font-family: var(--serif); font-size: 1.55rem; font-weight: 300; line-height: 1.45; color: var(--ink); }
+  .philosophy-statement em { font-style: italic; color: var(--gold); }
+  .phil-point { padding: 1.3rem 0; border-bottom: 1px solid var(--warm-gray); }
+  .phil-point:first-child { padding-top: 0; }
+  .phil-point h4 { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; margin-bottom: 0.35rem; color: var(--ink); }
+  .phil-point p { font-size: 0.86rem; color: var(--text-gray); line-height: 1.6; font-weight: 300; }
+
+  /* ═══ ACTIVATIONS (DARK) ═══ */
+  .activations { background: var(--deep); padding: 7rem 4rem; position: relative; overflow: hidden; }
+  .activations::before { content: ''; position: absolute; inset: 0; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); pointer-events: none; }
+  .act-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .act-header { margin-bottom: 3.5rem; }
+  .act-header .section-tag { color: var(--gold); }
+  .act-header .section-tag::before { background: var(--gold); }
+  .act-header h2 { color: #fff; font-size: clamp(2.2rem, 3.5vw, 3.2rem); margin-bottom: 0.8rem; }
+  .act-header h2 em { color: var(--gold-light); }
+  .act-header p { font-size: 0.95rem; color: rgba(255,255,255,0.4); line-height: 1.7; font-weight: 300; max-width: 480px; }
+  .act-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; }
+  .act-card { position: relative; aspect-ratio: 1 / 1.3; overflow: hidden; cursor: default; border: 1px solid rgba(255,255,255,0.06); transition: border-color 0.4s; }
+  .act-card:hover { border-color: rgba(184,148,62,0.3); }
+  .act-card-bg { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.5) 100%); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .act-card:hover .act-card-bg { background: linear-gradient(180deg, rgba(184,148,62,0.04) 0%, rgba(0,0,0,0.6) 100%); }
+  .act-card-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; z-index: 2; }
+  .act-card-num { font-family: var(--serif); font-size: 0.85rem; color: var(--gold); margin-bottom: 0.4rem; font-weight: 400; }
+  .act-card-title { font-family: var(--serif); font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 400; color: #fff; margin-bottom: 0.5rem; line-height: 1.2; }
+  .act-card-desc { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.55; font-weight: 300; opacity: 0; transform: translateY(8px); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  .act-card:hover .act-card-desc { opacity: 1; transform: translateY(0); }
+  .act-card-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 0.7rem; font-style: italic; color: rgba(255,255,255,0.05); }
+
+  /* ═══ DEEP DIVE ═══ */
+  .deep-dive { background: var(--white); }
+  .dd-grid { margin-top: 3rem; }
+  .dd-card { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--warm-gray); margin-bottom: 1.5rem; overflow: hidden; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); background: var(--white); }
+  .dd-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 16px 50px rgba(0,0,0,0.05); }
+  .dd-card:nth-child(even) .dd-image { order: 2; }
+  .dd-card:nth-child(even) .dd-content { order: 1; }
+  .dd-image { position: relative; overflow: hidden; min-height: 320px; }
+  .dd-img-inner { position: absolute; inset: 0; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); display: flex; align-items: center; justify-content: center; }
+  .dd-card:hover .dd-img-inner { transform: scale(1.04); }
+  .dd-img-inner.bg-tournament { background: linear-gradient(160deg, #2c3a2e, #1a2e1c); }
+  .dd-img-inner.bg-gala { background: linear-gradient(160deg, #2a2520, #1a1810); }
+  .dd-img-inner.bg-milestone { background: linear-gradient(160deg, #1a1a2e, #2c2c4a); }
+  .dd-img-inner .dd-placeholder { font-family: var(--serif); font-size: 0.8rem; font-style: italic; color: rgba(255,255,255,0.06); }
+  .dd-img-inner .dd-num { position: absolute; top: 1.5rem; left: 1.5rem; font-family: var(--serif); font-size: 4rem; font-weight: 300; color: rgba(184,148,62,0.1); line-height: 1; }
+  .dd-content { padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
+  .dd-content .dd-type { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem; font-weight: 500; }
+  .dd-content h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--ink); margin-bottom: 0.7rem; line-height: 1.2; }
+  .dd-content h3 em { font-style: italic; color: var(--gold); }
+  .dd-content p { font-size: 0.88rem; color: var(--text-gray); line-height: 1.7; font-weight: 300; margin-bottom: 0.6rem; }
+  .dd-touchpoints { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+  .dd-touchpoints span { font-size: 0.55rem; padding: 0.18rem 0.5rem; border: 1px solid var(--warm-gray); color: var(--text-gray); font-weight: 400; letter-spacing: 0.04em; transition: all 0.3s; }
+  .dd-touchpoints span:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ═══ APPROACH ═══ */
+  .approach { background: var(--off-white); }
+  .approach-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .step { position: relative; padding-top: 2.5rem; }
+  .step::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: var(--warm-gray); }
+  .step-num { font-family: var(--serif); font-size: 2.2rem; font-weight: 300; color: var(--gold); margin-bottom: 0.8rem; line-height: 1; }
+  .step h3 { font-family: var(--sans); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); margin-bottom: 0.65rem; }
+  .step p { font-size: 0.85rem; color: var(--text-gray); line-height: 1.65; font-weight: 300; }
+
+  /* ═══ OMAKASE ═══ */
+  .omakase { background: var(--white); }
+  .omakase-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .omakase-text p { font-size: 0.95rem; color: var(--text-gray); line-height: 1.8; font-weight: 300; margin-bottom: 1rem; }
+  .omakase-text p strong { color: var(--ink); font-weight: 500; }
+  .omakase-card { padding: 2.8rem; background: var(--deep); color: #fff; position: relative; overflow: hidden; }
+  .omakase-card::before { content: ''; position: absolute; inset: 0; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .omakase-card > * { position: relative; }
+  .omakase-card .om-mark { font-family: var(--serif); font-size: 3.5rem; color: var(--gold); line-height: 1; opacity: 0.3; margin-bottom: 1.2rem; }
+  .omakase-card blockquote { font-family: var(--serif); font-size: 1.2rem; font-style: italic; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.55; margin-bottom: 1.2rem; }
+  .omakase-card blockquote strong { color: var(--gold-light); font-weight: 500; font-style: normal; }
+  .omakase-card .om-sig { padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08); }
+  .omakase-card .om-sig span { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--gold); }
+  .omakase-card .om-sig small { display: block; font-size: 0.6rem; color: rgba(255,255,255,0.2); margin-top: 0.2rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ═══ BRIDGE → INFRASTRUCTURE ═══ */
+  .bridge { background: var(--off-white); padding: 4rem 4rem 7rem; }
+  .bridge-inner { max-width: 1100px; margin: 0 auto; }
+  .bridge-card { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--warm-gray); overflow: hidden; transition: all 0.5s; }
+  .bridge-card:hover { border-color: var(--gold); box-shadow: 0 16px 60px rgba(0,0,0,0.04); }
+  .bridge-visual { background: linear-gradient(135deg, #0d1f10 0%, #1a2e1c 50%, #2c3a2e 100%); padding: 3.5rem 3rem; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+  .bridge-visual::before { content: ''; position: absolute; inset: 0; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .bridge-visual .bv-tag { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1rem; position: relative; }
+  .bridge-visual h3 { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; color: #fff; line-height: 1.2; position: relative; }
+  .bridge-visual h3 em { font-style: italic; color: var(--gold-light); }
+  .bridge-content { padding: 3.5rem 3rem; display: flex; flex-direction: column; justify-content: center; background: var(--white); }
+  .bridge-content p { font-size: 0.92rem; color: var(--text-gray); line-height: 1.75; font-weight: 300; margin-bottom: 1rem; }
+  .bridge-link { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); text-decoration: none; font-weight: 500; transition: gap 0.3s; margin-top: 0.5rem; }
+  .bridge-link:hover { gap: 1rem; }
+
+  /* ═══ WHY ═══ */
+  .why { background: var(--white); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .why-card { border: 1px solid var(--warm-gray); padding: 2.5rem; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  .why-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.04); }
+  .why-card h4 { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; font-weight: 500; }
+  .why-card h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: var(--ink); margin-bottom: 0.8rem; line-height: 1.2; }
+  .why-card p { font-size: 0.86rem; color: var(--text-gray); line-height: 1.65; font-weight: 300; }
+
+  /* ═══ STRATEGIST ═══ */
+  .strategist { background: var(--off-white); }
+  .strategist-layout { display: grid; grid-template-columns: 0.4fr 0.6fr; gap: 4rem; align-items: center; }
+  .strategist-photo { aspect-ratio: 3/4; background: linear-gradient(135deg, var(--warm-gray), var(--pearl)); border: 1px solid var(--warm-gray); display: flex; align-items: center; justify-content: center; }
+  .sp-label { font-family: var(--serif); font-size: 0.75rem; font-style: italic; color: var(--mid-gray); text-align: center; padding: 2rem; }
+  .strategist-text .strat-role { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-gray); margin-bottom: 1.5rem; }
+  .strategist-text p { font-size: 0.95rem; color: var(--text-gray); line-height: 1.8; font-weight: 300; margin-bottom: 1rem; }
+  .strategist-text p strong { color: var(--ink); font-weight: 500; }
+  .strat-stats { display: flex; gap: 3rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--warm-gray); }
+  .strat-stat .ss-num { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: var(--gold); line-height: 1; }
+  .strat-stat .ss-label { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-gray); margin-top: 0.3rem; }
+
+  /* ═══ CONSULTATION ═══ */
+  .consultation { background: var(--deep); padding: 7rem 4rem; text-align: center; position: relative; overflow: hidden; }
+  .consultation::before { content: ''; position: absolute; inset: 0; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); pointer-events: none; }
+  .consultation .section-tag { color: var(--gold); justify-content: center; position: relative; }
+  .consultation .section-tag::before { background: var(--gold); }
+  .consultation h2 { color: #fff; position: relative; }
+  .consultation h2 em { color: var(--gold-light); }
+  .consultation-sub { font-size: 0.95rem; color: rgba(255,255,255,0.4); line-height: 1.7; font-weight: 300; max-width: 460px; margin: 0 auto 3rem; position: relative; }
+  .consult-card { max-width: 600px; margin: 0 auto; position: relative; }
+  .consult-meta { display: flex; justify-content: center; gap: 3rem; margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .consult-meta-group { text-align: center; }
+  .consult-meta-label { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 0.3rem; }
+  .consult-meta-value { font-size: 0.82rem; color: rgba(255,255,255,0.55); font-weight: 300; line-height: 1.5; }
+  .consult-meta-value a { color: var(--gold); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.1em; transition: color 0.3s; }
+  .consult-meta-value a:hover { color: var(--gold-light); }
+  .consult-form { display: flex; flex-direction: column; gap: 1rem; }
+  .consult-form input, .consult-form select { width: 100%; padding: 1rem 1.2rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: #fff; font-family: var(--sans); font-size: 0.82rem; font-weight: 300; letter-spacing: 0.02em; outline: none; transition: border-color 0.3s; }
+  .consult-form input::placeholder { color: rgba(255,255,255,0.25); }
+  .consult-form input:focus, .consult-form select:focus { border-color: var(--gold); }
+  .consult-form select { color: rgba(255,255,255,0.25); appearance: none; cursor: pointer; }
+  .consult-form select option { background: var(--deep); color: #fff; }
+  .consult-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .consult-form button { padding: 1.1rem 2rem; background: var(--gold); color: var(--deep); font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.4s; margin-top: 0.5rem; }
+  .consult-form button:hover { background: var(--gold-hover); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(184,148,62,0.25); }
+
+  /* ═══ FOOTER ═══ */
+  footer { padding: 3rem 4rem; background: var(--deep); border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+  .fl { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: rgba(255,255,255,0.15); }
+  .fl span { color: var(--gold); opacity: 0.4; }
+  footer p { font-size: 0.65rem; color: rgba(255,255,255,0.15); letter-spacing: 0.04em; }
+
+  /* ═══ ANIMATIONS ═══ */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.3; height: 80px; } 50% { opacity: 0.6; height: 100px; } }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal.visible, .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translate(0); }
+  .stagger .reveal:nth-child(1) { transition-delay: 0s; }
+  .stagger .reveal:nth-child(2) { transition-delay: 0.1s; }
+  .stagger .reveal:nth-child(3) { transition-delay: 0.2s; }
+  .stagger .reveal:nth-child(4) { transition-delay: 0.3s; }
+  .stagger .reveal:nth-child(5) { transition-delay: 0.4s; }
+
+  /* ═══ RESPONSIVE ═══ */
+  @media (max-width: 1024px) {
+    section { padding: 5rem 2.5rem; }
+    nav { padding: 1.2rem 2rem; }
+    nav.scrolled { padding: 0.8rem 2rem; }
+    .hero-content { padding: 0 2.5rem; }
+    .philosophy-layout, .dd-card, .strategist-layout, .bridge-card, .omakase-layout { grid-template-columns: 1fr; }
+    .act-grid { grid-template-columns: repeat(2, 1fr); }
+    .approach-steps { grid-template-columns: repeat(3, 1fr); }
+    .why-grid { grid-template-columns: 1fr; }
+    .dd-image { min-height: 260px; }
+    .dd-card:nth-child(even) .dd-image { order: 0; }
+    .dd-card:nth-child(even) .dd-content { order: 0; }
+    .strat-stats { gap: 2rem; }
+    .consult-meta { flex-direction: column; gap: 1.5rem; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 4rem 1.5rem; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 1.5rem; }
+    .act-grid { grid-template-columns: 1fr; }
+    .approach-steps { grid-template-columns: 1fr; }
+    .consult-form-row { grid-template-columns: 1fr; }
+    .strategist-layout { gap: 2.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .hero-actions { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .consultation { padding: 5rem 1.5rem; }
+    .bridge { padding: 3rem 1.5rem 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">Proágo<span>.</span></a>
+  <div class="nav-links">
+    <a href="proago-brand-infrastructure.html">Infrastructure</a>
+    <a href="proago-brand-activations.html" class="active">Activations</a>
+    <a href="#contact" class="nav-cta">Request Consultation</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Brand Activations & Events</div>
+    <h1>Your events are brand<br>moments. <em>Design them.</em></h1>
+    <p class="hero-sub">We design, produce, and execute branded event experiences for private clubs — from tournament signage to gala environments.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-gold">Begin Activation Engagement</a>
+      <a href="proago-brand-infrastructure.html" class="hero-text-link">Or explore Brand Systems →</a>
+    </div>
+  </div>
+  <div class="hero-scroll-line"></div>
+</section>
+
+<!-- ═══ PHILOSOPHY ═══ -->
+<section class="philosophy">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">The Philosophy</div>
+      <h2>Decorating vs. <em>activating.</em></h2>
+    </div>
+    <div class="philosophy-layout">
+      <div class="philosophy-statement reveal-left">
+        Your club hosts dozens of events each year. Each one is either <em>building your brand</em> — or diluting it. The difference is whether someone decorated the event or <em>activated the brand.</em>
+      </div>
+      <div class="stagger">
+        <div class="phil-point reveal"><h4>Consistent Visual Language</h4><p>Every touchpoint — from the invitation to the on-course signage — speaks the same brand language.</p></div>
+        <div class="phil-point reveal"><h4>Professional Presence</h4><p>Sponsors, guests, and members experience a club that takes its identity as seriously as its hospitality.</p></div>
+        <div class="phil-point reveal"><h4>Systematic Approach</h4><p>Once the event framework is built, your team executes future events faster and with higher quality.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ACTIVATION TYPES (DARK) ═══ -->
+<section class="activations">
+  <div class="act-inner">
+    <div class="act-header reveal">
+      <div class="section-tag">Activation Types</div>
+      <h2>Every event, <em>elevated.</em></h2>
+      <p>From annual tournaments to milestone celebrations, we design comprehensive brand activations for the events that define your club.</p>
+    </div>
+    <div class="act-grid stagger">
+      <div class="act-card reveal"><div class="act-card-bg"></div><span class="act-card-placeholder">Tournament photography</span><div class="act-card-content"><span class="act-card-num">01</span><div class="act-card-title">Tournaments & Competitions</div><div class="act-card-desc">Invitations, scorecards, signage, programs, awards, and branded environments designed as one cohesive system.</div></div></div>
+      <div class="act-card reveal"><div class="act-card-bg"></div><span class="act-card-placeholder">Gala photography</span><div class="act-card-content"><span class="act-card-num">02</span><div class="act-card-title">Galas & Celebrations</div><div class="act-card-desc">Invitation suites, menu cards, environmental graphics, and branded keepsakes for memorable occasions.</div></div></div>
+      <div class="act-card reveal"><div class="act-card-bg"></div><span class="act-card-placeholder">Heritage event photography</span><div class="act-card-content"><span class="act-card-num">03</span><div class="act-card-title">Milestones & Heritage</div><div class="act-card-desc">Anniversary activations, commemorative publications, timeline installations, and branded merchandise.</div></div></div>
+      <div class="act-card reveal"><div class="act-card-bg"></div><span class="act-card-placeholder">Sponsor photography</span><div class="act-card-content"><span class="act-card-num">04</span><div class="act-card-title">Sponsor Activations</div><div class="act-card-desc">Professional co-branding, activation spaces, and signage systems that elevate both brands.</div></div></div>
+      <div class="act-card reveal"><div class="act-card-bg"></div><span class="act-card-placeholder">Seasonal event photography</span><div class="act-card-content"><span class="act-card-num">05</span><div class="act-card-title">Seasonal Programs</div><div class="act-card-desc">A visual framework that flexes for each recurring event while maintaining brand consistency.</div></div></div>
+      <div class="act-card reveal"><div class="act-card-bg"></div><span class="act-card-placeholder">Member event photography</span><div class="act-card-content"><span class="act-card-num">06</span><div class="act-card-title">Member Experiences</div><div class="act-card-desc">Wine dinners, holiday celebrations, and social events branded with the same care as the flagship calendar.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DEEP DIVE: TOP 3 ═══ -->
+<section class="deep-dive">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">In Depth</div>
+      <h2>Signature <em>activations.</em></h2>
+      <p class="section-desc">A closer look at the event types where brand activation creates the most impact for private clubs.</p>
+    </div>
+    <div class="dd-grid stagger">
+      <div class="dd-card reveal">
+        <div class="dd-image"><div class="dd-img-inner bg-tournament"><span class="dd-placeholder">Tournament photography</span><div class="dd-num">01</div></div></div>
+        <div class="dd-content">
+          <div class="dd-type">Tournaments & Competitions</div>
+          <h3>The event that defines <em>your calendar</em></h3>
+          <p>Your signature tournament is often the most visible event your club produces. We design every touchpoint as one cohesive system — from the save-the-date to the awards ceremony.</p>
+          <div class="dd-touchpoints"><span>Invitations</span><span>Signage System</span><span>Scorecards</span><span>Programs</span><span>Tee Signs</span><span>Awards</span><span>Banners</span></div>
+        </div>
+      </div>
+      <div class="dd-card reveal">
+        <div class="dd-image"><div class="dd-img-inner bg-gala"><span class="dd-placeholder">Gala photography</span><div class="dd-num">02</div></div></div>
+        <div class="dd-content">
+          <div class="dd-type">Galas & Celebrations</div>
+          <h3>The moments your members <em>photograph</em></h3>
+          <p>These are the events that become social proof for your club. The visual environment should be as curated as the menu — from the invitation suite to the table settings.</p>
+          <div class="dd-touchpoints"><span>Invitation Suites</span><span>Menu Cards</span><span>Table Numbers</span><span>Environmental Graphics</span><span>Step & Repeat</span><span>Programs</span></div>
+        </div>
+      </div>
+      <div class="dd-card reveal">
+        <div class="dd-image"><div class="dd-img-inner bg-milestone"><span class="dd-placeholder">Heritage event photography</span><div class="dd-num">03</div></div></div>
+        <div class="dd-content">
+          <div class="dd-type">Milestones & Heritage</div>
+          <h3>Centennials, anniversaries, <em>legacy moments</em></h3>
+          <p>A club's milestone isn't just a party — it's a brand statement. We create comprehensive heritage activations that transform the facility into a celebration of institutional memory.</p>
+          <div class="dd-touchpoints"><span>Commemorative Book</span><span>Timeline Installation</span><span>Heritage Signage</span><span>Anniversary Logo</span><span>Limited Merchandise</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ THE APPROACH ═══ -->
+<section class="approach">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">The Approach</div>
+      <h2>From concept to <em>setup day.</em></h2>
+      <p class="section-desc">One partner owns the vision from strategy through production and installation. No layers. No translation errors.</p>
+    </div>
+    <div class="approach-steps stagger">
+      <div class="step reveal"><div class="step-num">01</div><h3>Discover</h3><p>We study your calendar, your brand, and your audience to identify the highest-impact activation opportunities.</p></div>
+      <div class="step reveal"><div class="step-num">02</div><h3>Design</h3><p>We create the activation concept — visual identity, touchpoint map, and complete material specifications.</p></div>
+      <div class="step reveal"><div class="step-num">03</div><h3>Produce</h3><p>In-house production for critical components. Wide-format, laser engraving, vinyl, heat transfer.</p></div>
+      <div class="step reveal"><div class="step-num">04</div><h3>Execute</h3><p>On-site coordination and installation to ensure every piece looks as good in person as it does on screen.</p></div>
+      <div class="step reveal"><div class="step-num">05</div><h3>Systematize</h3><p>We build reusable frameworks so future events execute faster, cheaper, and with higher quality.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OMAKASE ═══ -->
+<section class="omakase">
+  <div class="section-inner">
+    <div class="omakase-layout">
+      <div class="omakase-text reveal-left">
+        <div class="section-tag">The Proágo Standard</div>
+        <h2>Custom, <em>always.</em></h2>
+        <p>We approach event branding like <strong>omakase</strong> — curated entirely around your club, your calendar, and your audience. Not packages. Not templates.</p>
+        <p>Every activation is designed specifically for your environment and your brand standards. That's the difference between decorating an event and <strong>activating a brand.</strong></p>
+      </div>
+      <div class="omakase-card reveal-right">
+        <div class="om-mark">◆</div>
+        <blockquote>We don't design individual pieces — we design the <strong>system</strong> those pieces come from. Every piece is automatically on-brand, and your team can extend the system for future events.</blockquote>
+        <div class="om-sig">
+          <span>Carlos Diaz</span>
+          <small>Principal, Proágo Branding Dept.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BRIDGE → INFRASTRUCTURE ═══ -->
+<div class="bridge">
+  <div class="bridge-inner">
+    <div class="bridge-card reveal">
+      <div class="bridge-visual">
+        <div class="bv-tag">Brand Infrastructure</div>
+        <h3>Every activation is<br>built on a <em>system.</em><br>We build those too.</h3>
+      </div>
+      <div class="bridge-content">
+        <p>Brand activations are the expression. Brand infrastructure is the foundation. The clubs that get the most from their events are the ones with documented visual systems governing every execution.</p>
+        <a href="proago-brand-infrastructure.html" class="bridge-link">Explore Brand Infrastructure Systems →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WHY PROÁGO ═══ -->
+<section class="why">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center; margin-bottom: 1rem;">
+      <div class="section-tag" style="justify-content:center;">Why Clubs Choose Proágo</div>
+      <h2>One partner. <em>Every event.</em></h2>
+    </div>
+    <div class="why-grid stagger">
+      <div class="why-card reveal"><h4>Strategy + Fabrication</h4><h3>Full stack, one partner</h3><p>We design the activation AND produce every physical piece. Strategy, design, print, signage, engraving, apparel — no hand-offs.</p></div>
+      <div class="why-card reveal"><h4>In-House Production</h4><h3>The hybrid advantage</h3><p>Wide-format printing, laser engraving, vinyl cutting, heat transfer — we produce critical components in our own studio.</p></div>
+      <div class="why-card reveal"><h4>Club Specialization</h4><h3>We understand this world</h3><p>We know the difference between a Member-Guest and an Invitational. We understand board cycles, sponsor relationships, and member demographics.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MEET CARLOS ═══ -->
+<section class="strategist">
+  <div class="section-inner">
+    <div class="strategist-layout">
+      <div class="strategist-photo reveal-left"><span class="sp-label">Professional headshot or working photo of Carlos</span></div>
+      <div class="strategist-text reveal-right">
+        <div class="section-tag">Meet Your Strategist</div>
+        <h2>Carlos<em>.</em></h2>
+        <div class="strat-role">Principal, Proágo Branding Dept.</div>
+        <p>Proágo was built on a belief that <strong>systems are the highest form of brand expression.</strong> That belief extends to events — where the system becomes a lived experience for your members, sponsors, and guests.</p>
+        <p>18+ years across the entire brand value chain — from strategic positioning to production management to final installation. For event activations, this means one person owns the vision from concept to setup day.</p>
+        <div class="strat-stats">
+          <div class="strat-stat"><div class="ss-num">18+</div><div class="ss-label">Years Experience</div></div>
+          <div class="strat-stat"><div class="ss-num">100+</div><div class="ss-label">Events Branded</div></div>
+          <div class="strat-stat"><div class="ss-num">1</div><div class="ss-label">Point of Contact</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONSULTATION ═══ -->
+<section class="consultation" id="contact">
+  <div class="section-tag">The Consultation</div>
+  <h2>Activate your <em>Legacy.</em></h2>
+  <p class="consultation-sub">Tell us about your club and your upcoming calendar. We'll share how we'd approach your most important events.</p>
+  <div class="consult-card">
+    <div class="consult-meta">
+      <div class="consult-meta-group"><div class="consult-meta-label">Location</div><div class="consult-meta-value">Pasadena, CA · National Presence</div></div>
+      <div class="consult-meta-group"><div class="consult-meta-label">Availability</div><div class="consult-meta-value">Quarter 3 · 2 Openings</div></div>
+      <div class="consult-meta-group"><div class="consult-meta-label">Explore</div><div class="consult-meta-value"><a href="proago-brand-infrastructure.html">Brand Systems →</a></div></div>
+    </div>
+    <form class="consult-form" onsubmit="event.preventDefault()">
+      <div class="consult-form-row">
+        <input type="text" placeholder="Club Name" required>
+        <input type="text" placeholder="Contact Person" required>
+      </div>
+      <input type="email" placeholder="Institutional Email" required>
+      <select>
+        <option value="">Primary Interest</option>
+        <option>Tournament Branding</option>
+        <option>Gala / Celebration</option>
+        <option>Milestone / Anniversary</option>
+        <option>Sponsor Activation</option>
+        <option>Seasonal Event System</option>
+        <option>Full Calendar Review</option>
+        <option>Brand Activations + Infrastructure</option>
+      </select>
+      <button type="submit">Begin Activation Engagement</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">Proágo<span>.</span></div>
+  <p>hello@proagobranding.co · 323.249.4449 · proagobranding.co</p>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+function updateNav() { nav.classList.toggle('scrolled', window.scrollY > 100); }
+
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => revealObserver.observe(el));
+
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) { requestAnimationFrame(() => { updateNav(); ticking = false; }); ticking = true; }
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) { e.preventDefault(); const target = document.querySelector(this.getAttribute('href')); if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+});
+</script>
+</body>
+</html>
